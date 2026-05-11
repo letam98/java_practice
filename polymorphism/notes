@@ -1,0 +1,58 @@
+polymorphism  means one task perform different ways
+ compile time polymorphism - static binding or early binding
+ achieve using - 1. method overloading  defined by programmer
+                 2.method overriding    defined by java
+
+  1. Method overloading  achieve compile time polymorphism
+    rules:
+       1. all overloaded method  must have the same name
+       2. all method should have same class
+       3. All parameters list should be different
+
+
+ only + operator only overload in java
+ runtime polymorphism
+
+ Method Overloading:
+ all method overload must have same name
+ all method should be same class
+
+ Can we overload main() method?
+ yes its possible to overload main method
+
+ Constructor overloading is possible?
+ Yes its possible
+
+ Which Operator overloaded in java?
+
+ + operator
+
+ can we achived method overloading by changing only return type of method?
+
+ RuntTime Polymorphism:
+   Dynamic Binding or Late Binding
+
+   It is achived : Method overriding:
+   1. All overloaded methods must have the same name
+   2. All Methods should be in different user
+   2. should follow IS A relationship.
+
+
+   1. can we overide main method
+    -> no static method cant override
+
+   2. can we override constructor
+     No
+
+   3. What are covariant return types in method overriding?
+     -> No
+     means parent class method same method in child class (if change return type otherwise not oveririding
+
+     but Object -> String Integer Float etc then its possible
+     Object is -> parent of all
+
+   4. which method not override
+       1 - static
+       2-  private
+       3 - constructor
+       4 - final

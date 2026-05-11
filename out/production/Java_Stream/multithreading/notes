@@ -1,0 +1,78 @@
+internally multiple pprocess run on CPU-CORE
+EX MICROSOFT WORD
+
+THREAD - SMALLEST UNIT OF EXECUTION
+
+GOOGLE CHROME - TAB , OPEN 5 DIFFERENT TAB ,DOWNLOAD FILE, WATCHING VIDEO, ALL ARE INDEPENDENT TAB
+ALL ARE SEPARATE THREAD
+
+MULTI-TASKING: MULTIPLE PROCESS RUN SIMULTANEOUSLY CALLED MULTITASKING
+
+SINGLE-CORE CPU - TIME SHARING RAPIDLY SWITCHING BETWEEN TASK
+MULTI-CORE-  PARALLEL EXECUTION TASK
+
+MULTITHREADING: ABILTIY TO EXECUTE MULTIPLE THREAD WITHIN A SINGLE PROCESS CONCURRENTLY.
+
+THREAD LIFECYCLE:
+  NEW - Runnable r=new Runnable() =created but not started
+  Runnable - r.start() = its ready to run or running
+  Running - run() method - //runnable
+  blocked/waiting - Thread.sleep
+  terminated - its is finished executing once join and complete then
+
+
+  JOIN - WAITING FOR FETCH DATA CHILD THREAD THIS MAIN THREAD
+  one thread wait for another thread to finish
+
+  example - ATM receive money -> then provide recepit
+            phone pay - send money once send then show message
+
+
+  THREAD VS RUNNABLE
+
+
+  thread priotrity - check the priority which ONE IS HIGHEST THEN EXECUTE FIRST THIS
+  Thread.MIN_PRIORITY 1
+  Thread.NORM_PRIORITY (default) 5
+  Thread.MAX_PRIORITY 10
+
+
+  YIELD - PROVIDE ANOTHER THREAD EXECUTION TIME
+
+  synchronization:
+  in multiple thread perform same task then not comming accurate result then use -race condition
+  synchronized -  at a time only one thread access and perform operation
+
+
+Method synchronized → slightly more overhead
+Block synchronized → better performance when only small code needs locking
+
+
+Thread safety - unexpected result not come,race condidtion not come called Thread safety
+
+Thread poool- collection of preinitilized  threads
+  1- Resource managment - every time create and call
+  2- Response time
+  3-control over thread count
+
+ Question:
+ 1: how many way create custom thread
+ -> 3 way 1: extends thread class 2: implmenent ruunable interface 3: implement callable<T> interface
+
+ 6: what is the problem with Thread class?
+ -> we can not execute our logic in custom thread
+                       task
+ Runnable -> psvm -> implement this class child class -substraction
+                  -> addition
+                  -> multiplication
+
+ Thread t=new Thread(+);
+ t.start()
+
+ Thread is -> OS specific concept
+ native - thread class develop on
+
+
+ ----------------------------LIGHT-WEIGHT-PROCESS----------------------------
+
+ USER-LEVEL-THREAD -> LIGHT-WEIGHT-PROCESS <- KERNAL LEVEL THREAD

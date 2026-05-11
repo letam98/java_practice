@@ -1,0 +1,24 @@
+inheritance means inheriting the properties of parent class into child class
+eg Dog - IS- A Animal
+   Car IS-A vehicle
+
+   achieve:
+   using extend  keyword for classes
+   using implements keyword for interfaces
+
+
+   1. constructor cannot inherit
+   2. private member not use child class not override
+
+Interface:
+  1. default method option to implement
+  2. normal method then must implement
+
+
+types:
+1. multiple inheritance - doesnt exist cases of classes
+2. hybrid inheritance -doent exist cases of classes
+
+this achieve using interface
+
+
