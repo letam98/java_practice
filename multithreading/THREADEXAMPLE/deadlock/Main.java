@@ -6,17 +6,20 @@ package multithreading.THREADEXAMPLE.deadlock;
 class Pen {
 
     // synchronized → lock on Pen object
-    public synchronized void writeWithPenAndPaper(Paper paper) {
-        System.out.println(Thread.currentThread().getName()
-                + " holds PEN and is trying to get PAPER");
+    public  void writeWithPenAndPaper(Paper paper) {
+        synchronized (this) {
+            System.out.println(Thread.currentThread().getName()
+                    + " holds PEN and is trying to get PAPER");
+        }
 
         try {
             Thread.sleep(100); // simulate work
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-
-        paper.finishWriting(); // waits for Paper's lock
+synchronized (this) {
+    paper.finishWriting(); // waits for Paper's lock
+}
     }
 
     public synchronized void finishWriting() {
@@ -31,9 +34,11 @@ class Pen {
 class Paper {
 
     // synchronized → lock on Paper object
-    public synchronized void writeWithPenAndPaper(Pen pen) {
-        System.out.println(Thread.currentThread().getName()
-                + " holds PAPER and is trying to get PEN");
+    public void writeWithPenAndPaper(Pen pen) {
+        synchronized (this) {
+            System.out.println(Thread.currentThread().getName()
+                    + " holds PAPER and is trying to get PEN");
+        }
 
         try {
             Thread.sleep(100); // simulate work
@@ -41,10 +46,12 @@ class Paper {
             e.printStackTrace();
         }
 
-        pen.finishWriting(); // waits for Pen's lock
+        synchronized (this) {
+            pen.finishWriting();
+        }// waits for Pen's lock
     }
 
-    public synchronized void finishWriting() {
+    public  void finishWriting() {
         System.out.println(Thread.currentThread().getName()
                 + " finished writing with PAPER");
     }

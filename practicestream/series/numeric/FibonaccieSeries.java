@@ -1,0 +1,19 @@
+package practicestream.series.numeric;
+
+public class FibonaccieSeries {
+    public static void main(String[] args) {
+        int num=20;
+
+        int n1=0;
+        int n2=1;
+        int res=0;
+       for(int i=2;i<=num;i++)
+        {
+            res=n1+n2;
+            System.out.println(res);
+            n1=n2;
+            n2=res;
+        }
+
+    }
+}

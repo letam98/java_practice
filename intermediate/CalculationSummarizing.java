@@ -27,7 +27,21 @@ public class CalculationSummarizing {
         System.out.println(list);
 
 
-        Map<Integer,String> list2 =companys.stream().collect(Collectors.groupingBy(String::length,Collectors.joining(", ")));
+        Map.Entry<Integer,String> list2 =companys.stream()
+                        .collect(Collectors.groupingBy(String::length,
+                                Collectors.joining(", ")))
+                .entrySet()
+                .stream()
+                .max(Map.Entry.comparingByKey())
+                .get();
+
+        Map.Entry<Integer, String> result = companys.stream()
+                .collect(Collectors.groupingBy(String::length, Collectors.joining(", ")))
+                .entrySet()
+                .stream()
+                .max(Map.Entry.comparingByKey())
+                .get();
+
 
         System.out.println(list2);
 

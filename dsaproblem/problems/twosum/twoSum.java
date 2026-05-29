@@ -1,4 +1,4 @@
-package dsaproblem.problems;
+package dsaproblem.problems.twosum;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,7 +29,7 @@ public class twoSum {
             } else if (sum < target) {
                 left++;
             } else {
-                righ++;
+                righ--;
             }
         }
         return data;
